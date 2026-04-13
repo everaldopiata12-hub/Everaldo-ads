@@ -1,0 +1,202 @@
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+
+export default function EveraldoAdsSite() {
+  const [clients, setClients] = useState(0);
+  const [revenue, setRevenue] = useState(0);
+  const [openFAQ, setOpenFAQ] = useState(null);
+  const [leads, setLeads] = useState([]);
+  const [timeLeft, setTimeLeft] = useState(300);
+  const [chatOpen, setChatOpen] = useState(false);
+
+  const whatsappLink =
+    "https://wa.me/77991927390?text=Ol%C3%A1%2C%20quero%20uma%20an%C3%A1lise%20para%20gerar%20clientes%20todos%20os%20dias";
+
+  useEffect(() => {
+    let count = 0;
+    let money = 0;
+    const interval = setInterval(() => {
+      count += 5;
+      money += 4000;
+      if (count >= 420) {
+        count = 420;
+        money = 1200000;
+        clearInterval(interval);
+      }
+      setClients(count);
+      setRevenue(money);
+    }, 20);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const names = ["João", "Maria", "Carlos", "Ana", "Pedro"];
+    const interval = setInterval(() => {
+      const random = names[Math.floor(Math.random() * names.length)];
+      setLeads((prev) => [
+        { id: Date.now(), name: random },
+        ...prev.slice(0, 2)
+      ]);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const faqs = [
+    { q: "Funciona para meu negócio?", a: "Se você vende algo, funciona." },
+    { q: "Em quanto tempo vejo resultado?", a: "Entre 7 e 30 dias." },
+    { q: "Preciso investir muito?", a: "Não, começamos com o seu orçamento." }
+  ];
+
+  return (
+    <div className="font-sans text-gray-100 bg-black">
+
+      {/* CHAT */}
+      <div className="fixed bottom-24 right-6 z-50">
+        {chatOpen && (
+          <div className="bg-gray-900 border border-red-500 p-4 rounded-xl w-64 shadow-lg">
+            <p className="text-sm mb-2">👋 Quer mais clientes todos os dias?</p>
+            <a href={whatsappLink} target="_blank">
+              <button className="bg-red-600 w-full py-2 rounded-lg">Falar agora</button>
+            </a>
+          </div>
+        )}
+        <button
+          onClick={() => setChatOpen(!chatOpen)}
+          className="bg-red-600 px-4 py-3 rounded-full shadow-lg"
+        >
+          💬
+        </button>
+      </div>
+
+      {/* NOTIFICAÇÕES */}
+      <div className="fixed top-20 left-4 z-50 space-y-2">
+        {leads.map((lead) => (
+          <div key={lead.id} className="bg-gray-900 border border-red-500 px-4 py-2 rounded-lg text-sm shadow-lg">
+            🔥 {lead.name} acabou de solicitar análise
+          </div>
+        ))}
+      </div>
+
+      {/* NAVBAR */}
+      <header className="fixed top-0 w-full z-50 bg-black/60 backdrop-blur border-b border-red-600/30">
+        <div className="max-w-6xl mx-auto flex justify-between items-center p-4">
+          <span className="font-bold text-lg">Everaldo Ads</span>
+          <a href={whatsappLink} target="_blank">
+            <button className="bg-red-600 px-4 py-2 rounded-xl font-semibold">
+              Contato
+            </button>
+          </a>
+        </div>
+      </header>
+
+      {/* BOTÃO WHATSAPP */}
+      <a href={whatsappLink} target="_blank" className="fixed bottom-6 right-6 z-50">
+        <button className="bg-red-600 px-6 py-5 rounded-full text-white font-bold text-lg shadow-2xl animate-pulse">
+          WhatsApp
+        </button>
+      </a>
+
+      {/* HERO */}
+      <section className="relative min-h-screen flex items-center justify-center text-center p-6 overflow-hidden">
+        <video autoPlay loop muted className="absolute w-full h-full object-cover opacity-20">
+          <source src="https://cdn.coverr.co/videos/coverr-working-on-digital-marketing-5176/1080p.mp4" type="video/mp4" />
+        </video>
+
+        <div className="relative z-10">
+          <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-5xl md:text-7xl font-extrabold mb-6">
+            Se você não está anunciando, está perdendo dinheiro TODOS OS DIAS.
+          </motion.h1>
+
+          <p className="text-lg md:text-xl max-w-xl mx-auto mb-6 text-gray-300">
+            Enquanto você espera cliente aparecer, seus concorrentes estão comprando a atenção do seu público agora. Tráfego pago é o único jeito previsível de colocar gente pronta pra comprar na sua frente todos os dias.
+          </p>
+
+          <p className="mb-4 text-red-400 font-bold">
+            ⏳ Oferta expira em: {timeLeft}s
+          </p>
+
+          <a href={whatsappLink} target="_blank">
+            <button className="bg-gradient-to-r from-red-600 to-red-400 px-8 py-4 rounded-2xl text-lg font-bold hover:scale-110 transition">
+              QUERO CLIENTES TODOS OS DIAS
+            </button>
+          </a>
+        </div>
+      </section>
+
+      {/* O QUE É TRÁFEGO PAGO */}
+      <section className="p-12 max-w-5xl mx-auto text-center">
+        <h2 className="text-4xl font-bold mb-6">Tráfego pago não é gasto. É investimento previsível.</h2>
+        <p className="text-gray-400">
+          Tráfego pago é simples: você paga para aparecer para quem já quer comprar. Sem depender de algoritmo, sem depender de sorte. Você liga, entra cliente. Você escala, entra mais cliente. É controle total sobre o crescimento do seu faturamento.
+        </p>
+      </section>
+
+      {/* POR QUE CONTRATAR */}
+      <section className="p-12 bg-gray-900 text-center">
+        <h2 className="text-4xl font-bold mb-8">Por que a maioria falha com tráfego pago (e nós não)</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            "Enquanto outros focam em curtidas, nós focamos em DINHEIRO no seu caixa",
+            "Testamos, validamos e escalamos o que realmente vende — não achismo",
+            "Você deixa de depender de indicação e passa a ter previsibilidade de faturamento"
+          ].map((item, i) => (
+            <div key={i} className="bg-black p-6 rounded-2xl border border-red-600">
+              {item}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* RESULTADOS */}
+      <section className="p-12 text-center">
+        <h2 className="text-4xl font-bold mb-10">Se você fizer certo, o resultado vem. Simples assim.</h2>
+        <div className="flex flex-col md:flex-row justify-center gap-12">
+          <div>
+            <p className="text-5xl font-extrabold text-red-500">{clients}+</p>
+            <p className="text-gray-400">Clientes atendidos</p>
+          </div>
+          <div>
+            <p className="text-5xl font-extrabold text-red-400">R$ {revenue.toLocaleString()}</p>
+            <p className="text-gray-400">Gerados para clientes</p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="p-12 max-w-3xl mx-auto">
+        <h2 className="text-4xl font-bold text-center mb-8">Dúvidas frequentes</h2>
+        {faqs.map((f, i) => (
+          <div key={i} className="mb-4 border border-red-600/40 rounded-xl p-5 bg-gray-900/40">
+            <button onClick={() => setOpenFAQ(openFAQ === i ? null : i)} className="font-semibold">
+              {f.q}
+            </button>
+            {openFAQ === i && <p className="mt-3 text-gray-400">{f.a}</p>}
+          </div>
+        ))}
+      </section>
+
+      {/* CTA FINAL */}
+      <section className="p-16 text-center bg-gradient-to-r from-red-700 to-red-500">
+        <h2 className="text-4xl font-extrabold mb-4">Ou você entra agora… ou seu concorrente entra no seu lugar</h2>
+        <p className="mb-6">Essa pode ser a decisão que muda o seu faturamento nos próximos meses.</p>
+        <a href={whatsappLink} target="_blank">
+          <button className="relative bg-gradient-to-r from-red-600 to-red-400 text-white px-10 py-5 rounded-2xl text-xl font-extrabold hover:scale-110 transition shadow-2xl shadow-red-600/50 animate-pulse border border-red-300">
+            🚀 FALAR NO WHATSAPP AGORA
+            <span className="absolute inset-0 rounded-2xl border-2 border-red-300 animate-ping opacity-30"></span>
+          </button>
+        </a>
+      </section>
+
+      <footer className="bg-black text-gray-500 text-center p-6">
+        <p>© 2026 Everaldo Ads</p>
+      </footer>
+    </div>
+  );
+}
